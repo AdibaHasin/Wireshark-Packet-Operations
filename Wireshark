@@ -1,0 +1,44 @@
+1. Investigate the resolved addresses. What is the IP address of the hostname starts with "bbc"?
+Open the Pcapng file in Wireshark > Statistics > Resolve address > filter for 'bbc'> instead of 'All entries' select for 'Host' > and you are now presented with the IP address
+
+2. What is the number of IPv4 conversations?
+Statistics > Select 'IPV4' for conversation type if it was already not selected > Now you will see the number of conversation on the top menu 
+
+3. How many bytes (k) were transferred from the "Micro-St" MAC address?
+We will find this on the 'Ethernet' tab. Filter for Ethernet from 'Endpoint type' if you haven't selected it yet. Now you will find the transferred bytes on the list. Make sure to have 'Name resolution' on or you only see the MAC address
+
+4. What is the number of IP addresses linked with "Kansas City"?
+I use the following filter : ip.geoip.city == "Kansas City" > go to 'Statistics' > 'Endpoints' > 'IP..' You will see the IP addresses linked to the city
+
+5. Which IP address is linked with "Blicnet" AS Organisation?
+I use the following filter: ip.geoip.org contains "Blicnet " [ideally we don't want to use "=" unless we are sure of the case]. This filters on the organisation. Open 'Endpoint' > IP > select apply display filter> you find the ip on the list
+
+-----
+
+Statistics | Protocol details
+
+1. What is the most used IPv4 destination address?
+Statistics > IPV4 Statistics > Source and Destination Addresses > Sort 'Count' Descending for 'Destination Address'
+
+2. What is the max service request-response time of the DNS packets?
+For this we will select 'DNS' from the seelction dropdown. Sort Max Val by descending and then we find the maximum response time 
+
+3. What is the number of HTTP Requests accomplished by "rad[.]msn[.]com?
+we open http stats > filter by http.host contains rad.msn.com. Find the count of request from there. 
+
+Packet Filtering | Protocol Filters
+
+1. What is the number of IP packets?
+filter ip on the display filter bar. 
+
+2. What is the number of IP packets?
+filter : ip.ttl<10
+
+3. What is the number of packets which uses "TCP port 4444"?
+tcp.port == 4444
+
+4. What is the number of "HTTP GET" requests sent to port "80"?
+http.request.method =="GET" && tcp.port == 80
+
+5. What is the number of type A DNS Queries?
+dns.qry.type == 1 && dns.flags.response == 1
